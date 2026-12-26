@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superstore Sales Data</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='super.css') }}">
+</head>
+<body>
+  <header>
+    <h1>SUPERSTORE SALES DATA</h1>
+    <nav id="regionButtons">
+      <button data-region="" class="active">All</button>
+      <button data-region="Central">Central</button>
+      <button data-region="East">East</button>
+      <button data-region="South">South</button>
+      <button data-region="West">West</button>
+    </nav>
+  </header>
+
+  <section class="filters">
+    <label>Year<select id="year"></select></label>
+    <label>Region<select id="region"></select></label>
+    <label>State<select id="state"></select></label>
+    <label>Category<select id="category"></select></label>
+    <label>Segment<select id="segment"></select></label>
+    <label>Ship Mode<select id="ship_mode"></select></label>
+    <button id="reset">Reset</button>
+  </section>
+
+  <p id="message" hidden></p>
+
+  <section class="kpis">
+    <div class="card" id="card-sales"><span>Total Sales</span><strong id="sales">-</strong></div>
+    <div class="card" id="card-quantity"><span>Total Quantity</span><strong id="quantity">-</strong></div>
+    <div class="card" id="card-profit"><span>Total Profit</span><strong id="profit">-</strong></div>
+    <div class="card" id="card-orders"><span>Total Orders</span><strong id="orders">-</strong></div>
+    <div class="card" id="card-customers"><span>Total Customers</span><strong id="customers">-</strong></div>
+  </section>
+
+  <main>
+    <article class="panel w4"><h2>Sales by Segment</h2><div id="segmentChart" class="chart"></div></article>
+    <article class="panel w4"><h2 id="paymentTitle">Sales by Region</h2><div id="paymentChart" class="chart"></div></article>
+    <article class="panel w4"><h2>Sales by Category</h2><div id="categoryChart" class="chart"></div></article>
+    <article class="panel w6"><h2>Sales by Month and Year</h2><div id="salesChart" class="chart"></div></article>
+    <article class="panel w6"><h2>Sales by State</h2><div id="mapChart" class="chart"></div></article>
+    <article class="panel w8"><h2>Profit by Month and Year</h2><div id="profitChart" class="chart"></div></article>
+    <article class="panel w4"><h2>Sales by Ship Mode</h2><div id="shipChart" class="chart"></div></article>
+    <article class="panel w12"><h2>Top 10 Products by Sales</h2><div id="productChart" class="chart tall"></div></article>
+  </main>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="{{ url_for('static', filename='super.js') }}"></script>
+</body>
+</html>

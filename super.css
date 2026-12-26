@@ -1,0 +1,31 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; min-height: 100vh; padding: 16px;
+  background: linear-gradient(135deg, #07102b, #122a75) fixed; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+h1 { font-size: 1.6rem; letter-spacing: 2px; }
+button { background: #16286b; color: #fff; border: 1px solid #3d5bd1; border-radius: 8px; padding: 8px 18px; cursor: pointer; }
+button:hover, button.active { background: #3b6cff; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end; margin-bottom: 14px; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: #b9c6ff; }
+select { width: 100%; padding: 8px; border-radius: 8px; background: #101e52; color: #fff; border: 1px solid #3d5bd1; }
+#message { background: #7a2340; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.card, .panel { background: rgba(20, 38, 100, .85); border: 1px solid #2c45a8; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.card { padding: 16px; text-align: center; border-top: 4px solid #3b82f6; }
+.card:nth-child(even) { border-top-color: #f59e0b; }
+.card:nth-child(3) { border-top-color: #a855f7; }
+.card span { display: block; font-size: .85rem; color: #b9c6ff; }
+.card strong { display: block; font-size: 1.7rem; margin-top: 6px; }
+main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.panel { padding: 12px; min-width: 0; }
+.panel h2 { font-size: 1rem; margin-bottom: 4px; }
+.w4 { grid-column: span 4; } .w6 { grid-column: span 6; } .w8 { grid-column: span 8; } .w12 { grid-column: span 12; }
+.chart { width: 100%; height: 300px; }
+.chart.tall { height: 400px; }
+@media (max-width: 1000px) { .w4, .w6 { grid-column: span 6; } .w8 { grid-column: span 12; } }
+@media (max-width: 650px) {
+  body { padding: 10px; }
+  h1 { font-size: 1.2rem; }
+  .w4, .w6, .w8, .w12 { grid-column: span 12; }
+}
